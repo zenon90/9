@@ -1,0 +1,3 @@
+const dialog=document.getElementById('requestDialog');
+function requestService(name){document.getElementById('serviceTitle').textContent='طلب '+name;dialog.showModal();}
+document.getElementById('sendRequest')?.addEventListener('click',e=>{const name=document.getElementById('requestName').value.trim(),description=document.getElementById('requestDescription').value.trim();if(!name||!description){e.preventPreventDefault?e.preventDefault():e.preventDefault();return}const subject=encodeURIComponent('طلب خدمة جديد من '+name);const body=encodeURIComponent(document.getElementById('serviceTitle').textContent+'\n\nالاسم: '+name+'\n\nالوصف:\n'+description);window.location.href='mailto:zenon.90x@gmail.com?subject='+subject+'&body='+body});
